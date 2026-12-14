@@ -109,7 +109,7 @@ class Event {
 
 		// if there is no end time given, the event lasts until end of the day
 		if (!$this->hasEndTime) {
-			$this->endTimestamp->setTime(23, 59, 59);
+			$this->endTimestamp = $this->endTimestamp->setTime(23, 59, 59);
 		}
 
 		// only use the full format, if there were times given for this event
