@@ -171,7 +171,12 @@ class Event {
 	 */
 	private static function getDate($date, $time = '') {
 		if ($date) {
-			return new \DateTimeImmutable($date . ' ' . $time);
+			// Kirby 6 parses YAML with Symfony, which turns unquoted dates
+			// (2024-08-04) into Unix timestamps (midnight UTC)
+			if (is_int($date)) {
+				$date = gmdate('Y-m-d', $date);
+			}
+			return new \DateTimeImmutable(trim($date . ' ' . $time));
 		} else {
 			return false;
 		}
